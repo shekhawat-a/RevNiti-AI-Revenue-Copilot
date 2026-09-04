@@ -27,7 +27,11 @@ def background_processor(event_id):
 
 @app.route('/webhook/payment.failed', methods=['POST'])
 def payment_failed_webhook():
-    """Razorpay pushes data here when a payment fails"""
+    """
+    Payment Gateway Webhook Endpoint:
+    Ingests failed payment events, commits raw data, and instantly returns a 
+    202 Accepted to prevent gateway timeouts before async processing begins.
+    """
     data = request.json
     
     event_id = str(uuid.uuid4())
@@ -48,7 +52,7 @@ def payment_failed_webhook():
 
 @app.route('/api/dashboard', methods=['GET'])
 def get_dashboard_data():
-    """Your React frontend calls this to populate the UI"""
+    """React frontend calls this to populate the UI"""
     events = PaymentEvent.query.all()
     
     results = [{

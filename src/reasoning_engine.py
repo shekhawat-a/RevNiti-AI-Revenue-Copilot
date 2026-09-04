@@ -2,8 +2,9 @@ from api import gemini_response
 
 def analyze_and_route(event):
     """
-    The Core Brain: Decides if a transaction gets Rule Engine, AI, or Human Review.
-    Operates on a SQLAlchemy PaymentEvent object.
+    Core Routing Engine: Analyzes transaction meta-data and routes transactions down the most 
+    appropriate recovery path. The platform uses 0-cost rules and deterministic rules first to 
+    safeguard unit economics and only escalates to the LLM for difficult and costly drop-offs.
     """
     error = event.error_code
     name = event.customer_name
