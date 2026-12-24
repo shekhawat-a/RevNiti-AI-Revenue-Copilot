@@ -1,5 +1,9 @@
-import requests
+"""Manual demo seeder: fires sample failed-payment webhooks at a running
+local backend (python src/app.py first). Not an automated test."""
+
 import time
+
+import requests
 
 url = "http://127.0.0.1:5000/webhook/payment.failed"
 
